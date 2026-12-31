@@ -42,7 +42,11 @@ def test_request_recovers_after_one_rate_limit():
         pauses.append(seconds)
 
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-    with patch.dict("os.environ", {"LLM_MODEL": "test"}), patch.object(recall, "_pace", pace), patch.object(recall.asyncio, "sleep", sleep):
+    with (
+        patch.dict("os.environ", {"LLM_MODEL": "test"}),
+        patch.object(recall, "_pace", pace),
+        patch.object(recall.asyncio, "sleep", sleep),
+    ):
         assert asyncio.run(recall._ask(client, [], [])) == ("list_notice", {})
     assert len(attempts) == 2
     assert pauses == [60]
@@ -59,7 +63,11 @@ def test_request_stops_on_persistent_quota():
         pass
 
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-    with patch.dict("os.environ", {"LLM_MODEL": "test"}), patch.object(recall, "_pace", noop), patch.object(recall.asyncio, "sleep", noop):
+    with (
+        patch.dict("os.environ", {"LLM_MODEL": "test"}),
+        patch.object(recall, "_pace", noop),
+        patch.object(recall.asyncio, "sleep", noop),
+    ):
         try:
             asyncio.run(recall._ask(client, [], []))
         except recall.ProviderRateLimited:

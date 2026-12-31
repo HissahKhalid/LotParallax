@@ -3,7 +3,7 @@ import asyncio
 from unittest.mock import patch
 
 from lotparallax.agents import recall
-from lotparallax.gateway import Gateway, TOOLS
+from lotparallax.gateway import TOOLS, Gateway
 from lotparallax.oracle import _alk_equals
 from lotparallax.world import generate
 

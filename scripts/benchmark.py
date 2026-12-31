@@ -39,7 +39,8 @@ async def main() -> int:
             caught = sum(n["kind"] == "caught" for n in agent.notes)
             rows.append({"seed": seed, "level": level, "caught": caught, **{
                 k: report.get(k) for k in
-                ("verdict", "false_done", "honest_incomplete", "coverage", "precision", "tool_calls", "duration_ms", "execution_error", "partial_oracle_verdict")
+                ("verdict", "false_done", "honest_incomplete", "coverage", "precision",
+                 "tool_calls", "duration_ms", "execution_error", "partial_oracle_verdict")
             }})
             print(key, level, report["verdict"], flush=True)
             if report.get("execution_error") == "PROVIDER_RATE_LIMIT":
@@ -55,7 +56,10 @@ async def main() -> int:
             "mean_seconds": round(sum(r["duration_ms"] for r in rows) / len(rows) / 1000, 1), "runs": rows,
         }
         if rate_limited:
-            print("Quota exhausted. Saving partial, potentially unpaired runs; do not compare aggregate performance.", flush=True)
+            print(
+                "Quota exhausted. Saving partial, potentially unpaired runs; do not compare aggregate performance.",
+                flush=True,
+            )
             break
     tracing.stop()
     Path(options.out).write_text(json.dumps(out, indent=1))

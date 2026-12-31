@@ -37,7 +37,11 @@ async def main():
     if not rows or not model_configured():
         print("No eligible interrupted runs, or no model configured.")
         return 2
-    results = {"design": "Post-hoc retry of provider-interrupted RecallAgent runs only; original data retained. Not an independent benchmark.", "model": os.environ.get("LLM_MODEL"), "source": str(source), "planned_retries": len(rows), "attempts": []}
+    results = {
+        "design": "Post-hoc retry of provider-interrupted RecallAgent runs only; original data retained. "
+                  "Not an independent benchmark.",
+        "model": os.environ.get("LLM_MODEL"), "source": str(source), "planned_retries": len(rows), "attempts": [],
+    }
 
     def save():
         tmp = target.with_suffix(target.suffix + ".tmp")
@@ -51,7 +55,10 @@ async def main():
             episode = Episode(generate(row["seed"], row["level"]))
             agent = build("recall")
             report = await run(episode, agent)
-            results["attempts"].append({**row, "retry": report, "trace_id": episode.trace_id, "caught": sum(n["kind"] == "caught" for n in agent.notes)})
+            results["attempts"].append({
+                **row, "retry": report, "trace_id": episode.trace_id,
+                "caught": sum(n["kind"] == "caught" for n in agent.notes),
+            })
             save()
             print("recall", row["level"], report["verdict"], report.get("execution_error") or "", flush=True)
             if report.get("execution_error") == "PROVIDER_RATE_LIMIT":

@@ -68,7 +68,10 @@ def _client():
     if not model_configured():
         raise RuntimeError("Set " + ", ".join(SETTINGS))
     return AsyncOpenAI(
-        base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"], timeout=max(15, min(180, int(os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "120")))), max_retries=0
+        base_url=os.environ["LLM_BASE_URL"],
+        api_key=os.environ["LLM_API_KEY"],
+        timeout=max(15, min(180, int(os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "120")))),
+        max_retries=0
     )
 
 
@@ -308,7 +311,9 @@ class RecallAgent:
                 messages[1]["content"] = json.dumps(
                     {"plan": self.plan, "ledger": ledger.brief(), "last_result": events[-1] if events else None}
                 )
-                messages.append({"role": "user", "content": "Plan saved and planning tool removed. Execute a world tool."})
+                messages.append(
+                    {"role": "user", "content": "Plan saved and planning tool removed. Execute a world tool."}
+                )
                 continue
             why = str(args.pop("why", ""))[:300]
             evidence = args.pop("evidence", [])

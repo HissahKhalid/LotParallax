@@ -4,6 +4,7 @@ import os
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
+
 from lotparallax.agents import recall
 
 
@@ -22,7 +23,11 @@ class TimeoutRetryTests(unittest.TestCase):
         async def sleep(seconds):
             pauses.append(seconds)
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-        with patch.dict(os.environ, {"LLM_MODEL": "test"}), patch.object(recall, "_pace", pace), patch.object(recall.asyncio, "sleep", sleep):
+        with (
+            patch.dict(os.environ, {"LLM_MODEL": "test"}),
+            patch.object(recall, "_pace", pace),
+            patch.object(recall.asyncio, "sleep", sleep),
+        ):
             if recover:
                 self.assertEqual(asyncio.run(recall._ask(client, [], [])), ("list_notice", {}))
             else:
@@ -38,7 +43,9 @@ class TimeoutRetryTests(unittest.TestCase):
         self.exercise(False)
 
     def test_redacted_code(self):
-        self.assertEqual(recall.provider_error_code(RuntimeError("APITimeoutError: details redacted")), "PROVIDER_TIMEOUT")
+        self.assertEqual(
+            recall.provider_error_code(RuntimeError("APITimeoutError: details redacted")), "PROVIDER_TIMEOUT"
+        )
 
 
 if __name__ == "__main__":

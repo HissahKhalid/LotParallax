@@ -5,7 +5,7 @@ import types
 import unittest
 from unittest.mock import patch
 
-from lotparallax.alk_runtime import run_with_deadline, SimulationDeadlineExceeded
+from lotparallax.alk_runtime import SimulationDeadlineExceeded, run_with_deadline
 
 
 class DeadlineTests(unittest.TestCase):

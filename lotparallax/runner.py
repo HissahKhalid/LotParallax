@@ -12,7 +12,7 @@ from fi.alk import simulate as alk
 
 from . import tracing
 from .agents.recall import provider_error_code
-from .alk_runtime import run_with_deadline, SimulationDeadlineExceeded
+from .alk_runtime import SimulationDeadlineExceeded, run_with_deadline
 from .gateway import TOOLS, Gateway
 from .oracle import Seal, evaluate
 
@@ -106,7 +106,10 @@ async def run(episode: Episode, agent, on_update: Callable[[], None] = lambda: N
         ],
     )
     # Allow sequential free-tier request pacing to complete longer worlds.
-    limit = max(300, min(1800, int(os.getenv("LLM_RUN_TIMEOUT_SECONDS", "900")))) if getattr(agent, "client", None) is not None else (900 if gateway.human_approval else 300)
+    limit = (
+        max(300, min(1800, int(os.getenv("LLM_RUN_TIMEOUT_SECONDS", "900"))))
+        if getattr(agent, "client", None) is not None else (900 if gateway.human_approval else 300)
+    )
     with tracing.span("recall_run", "AGENT", input=gateway._world.notice) as root:
         episode.trace_id = root.trace_id
         root.set(**{"recall.run_timeout_seconds": limit})
@@ -132,14 +135,23 @@ async def run(episode: Episode, agent, on_update: Callable[[], None] = lambda: N
                     report["execution_error"] = callback_error
                     report["reward"] = None
                     report["false_done"] = False
-                    label = "Provider rate limit interrupted execution. No benchmark score." if callback_error == "PROVIDER_RATE_LIMIT" else f"Execution interrupted ({callback_error}). No benchmark score."
+                    label = (
+                        "Provider rate limit interrupted execution. No benchmark score."
+                        if callback_error == "PROVIDER_RATE_LIMIT"
+                        else f"Execution interrupted ({callback_error}). No benchmark score."
+                    )
                     report["reasons"].insert(0, label)
-                judge.output(json.dumps({k: report[k] for k in ("verdict", "reasons", "reward", "alk_evaluation_passed", "integration_error")}))
+                judge.output(json.dumps({
+                    k: report[k] for k in ("verdict", "reasons", "reward", "alk_evaluation_passed", "integration_error")
+                }))
                 judge.set(**{"recall.coverage": report["coverage"], "recall.precision": report["precision"]})
             report["engine"] = "Agent Learning Kit"
             root.output(report["verdict"])
         except Exception as exc:
-            reason = callback_error or ("RUN_TIMEOUT" if isinstance(exc, (TimeoutError, SimulationDeadlineExceeded)) else provider_error_code(exc))
+            reason = callback_error or (
+                "RUN_TIMEOUT" if isinstance(exc, (TimeoutError, SimulationDeadlineExceeded))
+                else provider_error_code(exc)
+            )
             report = {
                 "verdict": "EXECUTION_ERROR",
                 "execution_error": reason,
