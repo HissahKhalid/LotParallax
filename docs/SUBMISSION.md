@@ -5,6 +5,10 @@
 **Intended track:** Track 5 — Best RL environment  
 **Problem statement:** Real business problems
 
+**Live demo:** https://lotparallax.onrender.com  
+**Public source:** https://github.com/HissahKhalid/LotParallax  
+**CI:** https://github.com/HissahKhalid/LotParallax/actions/runs/52932637421
+
 ## Inspiration
 An AI agent can say “recall complete” while contaminated inventory is still available. We wanted a test environment where successful action, not persuasive language, determines the result.
 
@@ -16,6 +20,9 @@ A procedural Python world generator, a constrained tool gateway, a separate reve
 
 ## What we validated
 In the deterministic environment gate, 3,000/3,000 reference episodes passed and 0/27,000 intentionally cheating episodes passed. The gullible policy passed 2,000/3,000 but failed all 1,000 hard episodes. In an initial three-world live pilot, the naive agent passed two, with one false completion; RecallAgent passed one and two provider timeouts were unscored. Both interrupted RecallAgent worlds passed on post-hoc retry with 100% coverage and precision. See the original evidence in [VALIDATION.md](VALIDATION.md). The small sample and changed runtime conditions do not establish statistical superiority.
+
+## Hosted smoke test (31 December 2026)
+The public service returned ready. A fresh hard Reference run passed with 100% coverage and precision, 23 tool calls, ALK exact-set agreement, and both injected operational faults encountered. The browser recomputed the sealed fingerprint and confirmed a match. A fresh medium Does nothing run was rejected with three missed positions. CI passed all 63 Python tests, the 200-seed-per-cell gate and frontend build. The public service is keyless; its remote tracing is off. The cloud test browser lacked WebGL, so the accessible flat map was used.
 
 ## What is next
 Larger paired evaluations across model providers, improved call efficiency, repeatable fault distributions and durable hosted execution. The project uses synthetic data and is not a production food-safety system.
@@ -34,8 +41,8 @@ Larger paired evaluations across model providers, improved call efficiency, repe
 ## Before submitting (author actions)
 - [ ] Confirm official track eligibility, deadline, form requirements, and demo duration.
 - [ ] Confirm the development timeline / pre-existing work disclosure in README.
-- [ ] Review and publish the public source repository; check secrets are absent.
-- [ ] Verify a hosted demo and supply the working URL if required.
+- [x] Publish the public source repository; exclude secrets.
+- [x] Verify the hosted demo, including a real pass, fail and matching fingerprint.
 - [ ] Assemble actual screenshots / screen recording and the real Future AGI trace evidence.
-- [ ] Verify test results on the submission environment.
+- [x] Verify test results on GitHub Actions.
 - [ ] Review the final form and submit only after approval.

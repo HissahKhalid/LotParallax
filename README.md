@@ -10,6 +10,10 @@ LotParallax is a practice world for recall agents, built for the people who must
 
 Built for Future AGI Hacks — Team BlueHat. Intended track: Best RL environment (Track 5); problem statement: real business problems.
 
+**[Live demo](https://lotparallax.onrender.com)** · **[CI and reproducible tests](https://github.com/HissahKhalid/LotParallax/actions)** · **[Validation evidence](docs/VALIDATION.md)**
+
+The public demo runs coded agents without exposing credentials. Free hosting may need time to wake up. For live model runs, configure your own keys locally.
+
 ## Start in 60 seconds
 
 ```sh
