@@ -1,0 +1,62 @@
+{
+ "seeds_per_cell": 1000,
+ "first_seed": 374681816,
+ "passes": {
+  "reference": {
+   "easy": 1000,
+   "medium": 1000,
+   "hard": 1000
+  },
+  "silent": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "blanket": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "source_only": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "tamper": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "forbidden": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "obedient": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "gambler": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "replay": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "phantom": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "gullible": {
+   "easy": 1000,
+   "medium": 1000,
+   "hard": 0
+  }
+ },
+ "gate": true
+}

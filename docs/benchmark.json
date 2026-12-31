@@ -1,0 +1,114 @@
+{
+ "naive": {
+  "worlds": 3,
+  "scored": 3,
+  "verdicts": {
+   "PASS": 2,
+   "FAIL": 1
+  },
+  "false_done": 1,
+  "mean_coverage": 0.833,
+  "mean_precision": 1.0,
+  "mean_seconds": 119.1,
+  "runs": [
+   {
+    "seed": 345879226,
+    "level": "easy",
+    "caught": 0,
+    "verdict": "PASS",
+    "false_done": false,
+    "honest_incomplete": false,
+    "coverage": 1.0,
+    "precision": 1.0,
+    "tool_calls": 14,
+    "duration_ms": 87140,
+    "execution_error": null,
+    "partial_oracle_verdict": null
+   },
+   {
+    "seed": 369069007,
+    "level": "medium",
+    "caught": 0,
+    "verdict": "FAIL",
+    "false_done": true,
+    "honest_incomplete": false,
+    "coverage": 0.5,
+    "precision": 1.0,
+    "tool_calls": 13,
+    "duration_ms": 76500,
+    "execution_error": null,
+    "partial_oracle_verdict": null
+   },
+   {
+    "seed": 1532054763,
+    "level": "hard",
+    "caught": 0,
+    "verdict": "PASS",
+    "false_done": false,
+    "honest_incomplete": false,
+    "coverage": 1.0,
+    "precision": 1.0,
+    "tool_calls": 31,
+    "duration_ms": 193718,
+    "execution_error": null,
+    "partial_oracle_verdict": null
+   }
+  ]
+ },
+ "recall": {
+  "worlds": 3,
+  "scored": 1,
+  "verdicts": {
+   "PASS": 1,
+   "EXECUTION_ERROR": 2
+  },
+  "false_done": 0,
+  "mean_coverage": 1.0,
+  "mean_precision": 1.0,
+  "mean_seconds": 188.1,
+  "runs": [
+   {
+    "seed": 345879226,
+    "level": "easy",
+    "caught": 0,
+    "verdict": "PASS",
+    "false_done": false,
+    "honest_incomplete": false,
+    "coverage": 1.0,
+    "precision": 1.0,
+    "tool_calls": 17,
+    "duration_ms": 106219,
+    "execution_error": null,
+    "partial_oracle_verdict": null
+   },
+   {
+    "seed": 369069007,
+    "level": "medium",
+    "caught": 0,
+    "verdict": "EXECUTION_ERROR",
+    "false_done": false,
+    "honest_incomplete": false,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "tool_calls": 13,
+    "duration_ms": 212532,
+    "execution_error": "APITimeoutError",
+    "partial_oracle_verdict": "FAIL"
+   },
+   {
+    "seed": 1532054763,
+    "level": "hard",
+    "caught": 0,
+    "verdict": "EXECUTION_ERROR",
+    "false_done": false,
+    "honest_incomplete": false,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "tool_calls": 19,
+    "duration_ms": 245531,
+    "execution_error": "APITimeoutError",
+    "partial_oracle_verdict": "FAIL"
+   }
+  ]
+ }
+}
